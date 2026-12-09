@@ -120,12 +120,33 @@
     -fx-font-weight: bold;
 }
 
-.table-view .table-cell {
-    -fx-text-fill: #E2E8F0;
+.table-view .table-row-cell {
+    -fx-background-color: #1E293B;
+    -fx-border-color: transparent transparent #334155 transparent;
 }
 
-.table-row-cell:selected {
-    -fx-background-color: #0369A1;
+.table-view .table-row-cell:odd {
+    -fx-background-color: #172033;
+}
+
+/* Filas vacías (sin datos) */
+.table-view .table-row-cell:empty {
+    -fx-background-color: #1E293B;
+    -fx-border-color: transparent;
+}
+
+/* Texto de las celdas */
+.table-view .table-cell {
+    -fx-text-fill: #F1F5F9;
+}
+
+/* Fila seleccionada */
+.table-view .table-row-cell:selected {
+    -fx-background-color: #0284C7;
+}
+
+.table-view .table-row-cell:selected .table-cell {
+    -fx-text-fill: #FFFFFF;
 }
 
 .alerta-ok {
