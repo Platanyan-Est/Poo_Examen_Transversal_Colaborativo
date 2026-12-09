@@ -14,7 +14,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(App.class.getResource("/dev/platanyan/poo_examen/view/main-view.fxml"));
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("view/main-view.fxml"));
         Scene scene = new Scene(loader.load());
         stage.setTitle("GameForge Store & Lab — Gestión de Órdenes y Clientes");
         stage.setScene(scene);
