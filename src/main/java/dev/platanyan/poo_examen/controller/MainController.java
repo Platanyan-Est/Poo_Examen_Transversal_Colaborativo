@@ -240,96 +240,23 @@ public class MainController {
         cambiarVista(false);
     }
 
-    // Valida y registra una orden asociada a un cliente ya existente o registrado en el acto
     @FXML
     private void onRegistrarOrden() {
-        try {
-            Cliente cliente = resolverCliente();
 
-            String tipo = cmbTipoEquipo.getValue();
-            String codigo = txtCodigoOrden.getText();
-            String marca = cmbMarca.getValue();
-            String modelo = txtModelo.getText();
-            int precioBase = Integer.parseInt(txtPrecioBase.getText().trim());
-
-            EquipoGamer equipo;
-            if ("Consola".equals(tipo)) {
-                int gb = Integer.parseInt(txtCapacidadGb.getText().trim());
-                equipo = new Consola(codigo, marca, modelo, precioBase, cliente, cmbAlmacenamiento.getValue(), gb);
-            } else if ("Periferico".equals(tipo)) {
-                equipo = new Periferico(codigo, marca, modelo, precioBase, cliente, cmbCategoria.getValue(), cmbConexion.getValue());
-            } else if ("VideojuegoFisico".equals(tipo)) {
-                int anio = Integer.parseInt(txtAnioLanzamiento.getText().trim());
-                equipo = new VideojuegoFisico(codigo, marca, modelo, precioBase, cliente, cmbPlataforma.getValue(), anio);
-            } else {
-                throw new IllegalArgumentException("Tipo de equipo no válido.");
-            }
-
-            tallerRepository.registrar(equipo);
-            refrescarDatos();
-            limpiarCamposRegistro();
-            cambiarVista(false);
-            mostrarOk("Orden " + equipo.getCodigoOrden() + " registrada ($" + NUMERO_CL.format(equipo.calcularCostoServicio()) + ").");
-        } catch (NumberFormatException e) {
-            mostrarError("Los campos numéricos (precio base, capacidad o año) deben ser enteros válidos.");
-        } catch (IllegalArgumentException | IllegalStateException | PersistenciaException e) {
-            mostrarError(e.getMessage());
-        }
     }
-
-
-    // Obtiene el cliente ya registrado o crea y registra uno nuevo en clienteRepository
-    // si el usuario activó la opción de registro inmediato
 
     private Cliente resolverCliente() throws PersistenciaException {
-        if (chkNuevoCliente.isSelected()) {
-            Cliente nuevo = new Cliente(
-                    txtRutCliente.getText(),
-                    txtNombreCliente.getText(),
-                    txtContactoCliente.getText()
-            );
-            clienteRepository.registrar(nuevo);
-            return nuevo;
-        }
-        Cliente seleccionado = cmbCliente.getValue();
-        if (seleccionado == null) {
-            throw new IllegalArgumentException("Selecciona un cliente registrado o marca registrar cliente nuevo.");
-        }
-        return seleccionado;
+    return null;
     }
-
-    // Avanza la orden seleccionada al siguiente estado secuencial en TallerRepository
 
     @FXML
     private void onAvanzarEstado() {
-        EquipoGamer seleccionada = tblOrdenes.getSelectionModel().getSelectedItem();
-        try {
-            tallerRepository.avanzarEstado(seleccionada);
-            refrescarDatos();
-            tblOrdenes.getSelectionModel().select(seleccionada);
-            mostrarOk("Estado actualizado a: " + seleccionada.getEstado().getNombre());
-        } catch (IllegalArgumentException | IllegalStateException | PersistenciaException e) {
-            mostrarError(e.getMessage());
-        }
-    }
 
-    // Elimina la orden seleccionada si no se encuentra en estado final
+    }
 
     @FXML
     private void onEliminarOrden() {
-        EquipoGamer seleccionada = tblOrdenes.getSelectionModel().getSelectedItem();
-        if (seleccionada == null) {
-            mostrarError("Selecciona una orden para eliminar.");
-            return;
-        }
-        try {
-            if (tallerRepository.eliminar(seleccionada)) {
-                refrescarDatos();
-                mostrarOk("Orden " + seleccionada.getCodigoOrden() + " eliminada.");
-            }
-        } catch (IllegalStateException | PersistenciaException e) {
-            mostrarError(e.getMessage());
-        }
+
     }
 
 
